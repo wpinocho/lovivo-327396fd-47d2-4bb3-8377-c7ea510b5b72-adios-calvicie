@@ -5,9 +5,10 @@ interface ScrollLinkProps {
   to: string
   children: React.ReactNode
   className?: string
+  onClick?: () => void
 }
 
-export const ScrollLink = ({ to, children, className }: ScrollLinkProps) => {
+export const ScrollLink = ({ to, children, className, onClick }: ScrollLinkProps) => {
   const location = useLocation()
   
   const handleClick = (e: MouseEvent<HTMLAnchorElement>) => {
@@ -24,6 +25,11 @@ export const ScrollLink = ({ to, children, className }: ScrollLinkProps) => {
         // Update hash in URL without navigation
         window.history.pushState(null, '', `#${hash}`)
       }
+    }
+    
+    // Call the optional onClick handler
+    if (onClick) {
+      onClick()
     }
     // If coming from another page, React Router will navigate and
     // the browser will automatically scroll to the hash

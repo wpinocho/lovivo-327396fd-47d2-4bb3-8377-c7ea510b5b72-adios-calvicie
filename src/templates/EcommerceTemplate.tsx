@@ -4,6 +4,7 @@ import { BrandLogoLeft } from '@/components/BrandLogoLeft'
 import { SocialLinks } from '@/components/SocialLinks'
 import { FloatingCart } from '@/components/FloatingCart'
 import { ProfileMenu } from '@/components/ProfileMenu'
+import { MobileMenu } from '@/components/MobileMenu'
 import { Link } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
 import { ShoppingCart } from 'lucide-react'
@@ -46,46 +47,63 @@ export const EcommerceTemplate = ({
   const { hasCollections, loading: loadingCollections } = useCollections()
 
   const header = (
-    <div className={`py-4 bg-background/95 backdrop-blur-md border-b border-border/50 ${headerClassName}`}>
+    <div className={`sticky top-0 z-50 py-4 bg-background/95 backdrop-blur-md border-b border-border/50 ${headerClassName}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
           {/* Logo */}
-          <BrandLogoLeft />
-
-          {/* Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
-            <nav className="flex space-x-8">
-              {!loadingCollections && hasCollections && (
-                <ScrollLink 
-                  to="/#collections" 
-                  className="text-foreground/70 hover:text-primary font-medium transition-colors"
-                >
-                  Sistemas
-                </ScrollLink>
-              )}
-              <ScrollLink 
-                to="/#products" 
-                className="text-foreground/70 hover:text-primary font-medium transition-colors"
-              >
-                Productos
-              </ScrollLink>
-              <ScrollLink 
-                to="/#how-it-works" 
-                className="text-foreground/70 hover:text-primary font-medium transition-colors"
-              >
-                Ciencia
-              </ScrollLink>
-              <Link 
-                to="/blog" 
-                className="text-foreground/70 hover:text-primary font-medium transition-colors"
-              >
-                Blog
-              </Link>
-            </nav>
+          <div className="flex-shrink-0">
+            <BrandLogoLeft />
           </div>
 
-          {/* Profile & Cart */}
-          <div className="flex items-center space-x-3">
+          {/* Navigation - Premium Design */}
+          <nav className="hidden md:flex items-center space-x-1">
+            <Link 
+              to="/" 
+              className="px-4 py-2 text-sm font-medium text-foreground/70 hover:text-foreground hover:bg-muted/50 rounded-lg transition-all duration-200"
+            >
+              Inicio
+            </Link>
+            
+            {!loadingCollections && hasCollections && (
+              <ScrollLink 
+                to="/#collections" 
+                className="px-4 py-2 text-sm font-medium text-foreground/70 hover:text-foreground hover:bg-muted/50 rounded-lg transition-all duration-200"
+              >
+                Sistemas
+              </ScrollLink>
+            )}
+            
+            <ScrollLink 
+              to="/#products" 
+              className="px-4 py-2 text-sm font-medium text-foreground/70 hover:text-foreground hover:bg-muted/50 rounded-lg transition-all duration-200"
+            >
+              Productos
+            </ScrollLink>
+            
+            <ScrollLink 
+              to="/#how-it-works" 
+              className="px-4 py-2 text-sm font-medium text-foreground/70 hover:text-foreground hover:bg-muted/50 rounded-lg transition-all duration-200"
+            >
+              Ciencia
+            </ScrollLink>
+            
+            <Link 
+              to="/nosotros" 
+              className="px-4 py-2 text-sm font-medium text-foreground/70 hover:text-foreground hover:bg-muted/50 rounded-lg transition-all duration-200"
+            >
+              Nosotros
+            </Link>
+            
+            <Link 
+              to="/blog" 
+              className="px-4 py-2 text-sm font-medium text-foreground/70 hover:text-foreground hover:bg-muted/50 rounded-lg transition-all duration-200"
+            >
+              Blog
+            </Link>
+          </nav>
+
+          {/* Profile & Cart & Mobile Menu */}
+          <div className="flex items-center space-x-2">
             <ProfileMenu />
             
             {showCart && (
@@ -93,17 +111,19 @@ export const EcommerceTemplate = ({
                 variant="ghost"
                 size="icon"
                 onClick={openCart}
-                className="relative hover:bg-primary/10"
+                className="relative hover:bg-primary/10 transition-all duration-200"
                 aria-label="Ver carrito"
               >
-                <ShoppingCart className="h-6 w-6" />
+                <ShoppingCart className="h-5 w-5" />
                 {totalItems > 0 && (
-                  <span className="absolute -top-1 -right-1 bg-primary text-primary-foreground text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center animate-pulse">
+                  <span className="absolute -top-1 -right-1 bg-primary text-primary-foreground text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center">
                     {totalItems > 99 ? '99+' : totalItems}
                   </span>
                 )}
               </Button>
             )}
+
+            <MobileMenu />
           </div>
         </div>
 
@@ -149,7 +169,13 @@ export const EcommerceTemplate = ({
                 to="/#collections" 
                 className="block text-muted-foreground hover:text-primary transition-colors"
               >
-                Colecciones
+                Sistemas
+              </Link>
+              <Link 
+                to="/nosotros" 
+                className="block text-muted-foreground hover:text-primary transition-colors"
+              >
+                Nosotros
               </Link>
               <Link 
                 to="/blog" 

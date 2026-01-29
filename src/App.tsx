@@ -20,6 +20,7 @@ import Checkout from "./pages/Checkout";
 import ThankYou from "./pages/ThankYou";
 import Cart from "./pages/Cart";
 import MyOrders from "./pages/MyOrders";
+import About from "./pages/About";
 
 const queryClient = new QueryClient();
 
@@ -56,6 +57,7 @@ const App = () => (
                       <Route path="/gracias" element={<ThankYou />} />
                       <Route path="/gracias/:orderId" element={<ThankYou />} />
                       <Route path="/mis-pedidos" element={<MyOrders />} />
+                      <Route path="/nosotros" element={<About />} />
                       <Route path="/blog" element={<Blog />} />
                       <Route path="/blog/:slug" element={<BlogPost />} />
                       {/* Aquí puedes agregar/modificar rutas */}

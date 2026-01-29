@@ -1,44 +1,46 @@
-import { useEffect, useState } from 'react';
-import { supabase } from '@/lib/supabase';
-import { STORE_ID } from '@/lib/config';
+import { useEffect, useState } from 'react'
+import { supabase, type Collection } from '@/lib/supabase'
+import { STORE_ID } from '@/lib/config'
 
-const CACHE_KEY = `collections-exists-${STORE_ID}`;
-
+/**
+ * Hook for fetching and managing collections
+ */
 export const useCollections = () => {
-  // Initialize with cached value from localStorage to prevent flash
-  const [hasCollections, setHasCollections] = useState(() => {
-    const cached = localStorage.getItem(CACHE_KEY);
-    return cached === 'true';
-  });
-  const [loading, setLoading] = useState(false); // false to prevent flash
+  const [collections, setCollections] = useState<Collection[]>([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState<Error | null>(null)
 
   useEffect(() => {
-    const fetchCollections = async () => {
-      try {
-        const { data } = await supabase
-          .from('collections')
-          .select('id')
-          .eq('status', 'active')
-          .eq('store_id', STORE_ID)
-          .limit(1);
+    fetchCollections()
+  }, [])
 
-        const exists = (data || []).length > 0;
-        setHasCollections(exists);
-        
-        // Save to localStorage for next load
-        localStorage.setItem(CACHE_KEY, String(exists));
-      } catch (error) {
-        console.error('Error fetching collections:', error);
-      } finally {
-        setLoading(false);
-      }
-    };
+  const fetchCollections = async () => {
+    try {
+      setLoading(true)
+      const { data, error } = await supabase
+        .from('collections')
+        .select('*')
+        .eq('status', 'active')
+        .eq('store_id', STORE_ID)
+        .order('created_at', { ascending: false })
 
-    fetchCollections();
-  }, []);
+      if (error) throw error
 
-  return { 
-    hasCollections,
-    loading
-  };
-};
+      setCollections(data || [])
+      setError(null)
+    } catch (err) {
+      console.error('Error fetching collections:', err)
+      setError(err as Error)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  return {
+    collections,
+    loading,
+    error,
+    hasCollections: collections.length > 0,
+    refetch: fetchCollections
+  }
+}
