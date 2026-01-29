@@ -1,14 +1,16 @@
 export const BrandLogoLeft = () => {
   return (
-    <a href="/" aria-label="Home" className="ml-2 flex items-center">
-      {/* TEMPLATE: Replace /logo.png with your brand logo */}
+    <a href="/" aria-label="FolliGen Home" className="flex items-center group">
       <img 
         src="/logo.png"
-        alt="Logo"
-        className="h-8 w-auto object-contain" 
+        alt="FolliGen Logo"
+        className="h-10 w-auto object-contain transition-transform group-hover:scale-105" 
         onError={(e) => {
           e.currentTarget.style.display = 'none';
-          e.currentTarget.parentElement!.innerHTML = '<span class="text-xl font-bold text-black">YourBrand</span>';
+          const parent = e.currentTarget.parentElement;
+          if (parent) {
+            parent.innerHTML = '<span class="text-2xl font-bold bg-gradient-gold bg-clip-text text-transparent">FolliGen</span>';
+          }
         }}
       />
     </a>

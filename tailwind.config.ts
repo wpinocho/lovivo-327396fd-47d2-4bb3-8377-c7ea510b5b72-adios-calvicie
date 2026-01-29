@@ -35,6 +35,11 @@ export default {
 				'space-grotesk': ['"Space Grotesk"', 'sans-serif'],
 				'work-sans': ['"Work Sans"', 'sans-serif'],
 			},
+			backgroundImage: {
+				'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+				'gradient-premium': 'linear-gradient(135deg, #000000 0%, #1a1a1a 100%)',
+				'gradient-gold': 'linear-gradient(135deg, #FFD700 0%, #FFA500 100%)',
+			},
 			colors: {
 				border: 'hsl(var(--border))',
 				input: 'hsl(var(--input))',
